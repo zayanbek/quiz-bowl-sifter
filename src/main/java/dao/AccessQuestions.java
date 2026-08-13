@@ -40,6 +40,7 @@ public class AccessQuestions {
     public String[] select (String answer, int[] difficulties, String category, String subcategory) {
 
         String query = prepareSelectQuery(answer, difficulties, category, subcategory);
+        System.out.println("query: " + query);
 
         ArrayList<String> questions = new ArrayList<>();
 
@@ -52,12 +53,18 @@ public class AccessQuestions {
 
         } catch (SQLException e) {
             e.printStackTrace();
+
         } catch (IOException e) {
             e.printStackTrace();
+
         }
 
         return questions.toArray(new String[0]);
 
+    }
+
+    public String[] select (String answer) {
+        return this.select(answer, new int[] {1, 2,3,4,5,6,7}, null, null);
     }
 
 }
