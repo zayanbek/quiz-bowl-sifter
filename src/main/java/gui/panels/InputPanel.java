@@ -62,7 +62,7 @@ public class InputPanel extends JPanel {
 
             String category = (String) this.categoryDropdown.getSelectedItem();
 
-            mainFrame.handleDataSubmission(query, difficulties, category.equals(this.NULL_SELECTION) ? null : category);
+            mainFrame.handleDataSubmission(query, difficulties, category.equals(this.NULL_SELECTION) ? null : category, null);
         });
 
     }
