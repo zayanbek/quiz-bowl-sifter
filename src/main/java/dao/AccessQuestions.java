@@ -40,7 +40,6 @@ public class AccessQuestions {
     public String[] select (String answer, int[] difficulties, String category, String subcategory) {
 
         String query = prepareSelectQuery(answer, difficulties, category, subcategory);
-        System.out.println("query: " + query);
 
         ArrayList<String> questions = new ArrayList<>();
 
