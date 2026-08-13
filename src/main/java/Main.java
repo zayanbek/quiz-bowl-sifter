@@ -1,9 +1,9 @@
 import java.io.IOException;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.HashMap;
 
 import dao.AccessQuestions;
+import model.WordFrequencyCounter;
 
 public class Main {
 
@@ -11,19 +11,22 @@ public class Main {
 
         AccessQuestions obj = new AccessQuestions();
 
-        String[] questions = obj.select(
-                "isaac newton", new int[] { 2, 3, 4, 5 }, null, null);
+        String[] questions = obj.select("isaac newton");
 
         WordFrequencyCounter wfc = new WordFrequencyCounter(questions);
 
         HashMap<String, Integer> uniqueWords = wfc.count();
 
-        System.out.println("number questions processed: " + questions.length + "\n");
+        System.out.println("number words processed: " + wfc.getTotalWordsProcessed() + "\n");
+    }
 
+    public static void printHashMap(HashMap<String, Integer> uniqueWords) {
         uniqueWords
                 .entrySet()
                 .stream()
                 .sorted((e1, e2) -> e2.getValue().compareTo(e1.getValue()))
                 .forEach(entry -> System.out.println(entry.getKey() + " : " + entry.getValue()));
+
+        return;
     }
 }
