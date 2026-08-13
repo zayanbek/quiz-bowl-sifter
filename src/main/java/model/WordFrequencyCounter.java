@@ -1,11 +1,18 @@
+package model;
+
 import java.util.HashMap;
 
 public class WordFrequencyCounter {
 
-    String[] questions;
+    private String[] questions;
+    private int totalWordsProcessed;
 
     public WordFrequencyCounter(String[] questions) {
         this.questions = questions;
+    }
+
+    public int getTotalWordsProcessed(){
+        return totalWordsProcessed;
     }
 
     public HashMap<String, Integer> count() {
@@ -21,6 +28,7 @@ public class WordFrequencyCounter {
                     frequencyMap.put(word, frequencyMap.getOrDefault(word, 0) + 1);
                 }
             }
+            totalWordsProcessed += words.length;
         }
 
         return frequencyMap;
