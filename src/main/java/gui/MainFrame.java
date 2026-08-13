@@ -23,11 +23,11 @@ public class MainFrame extends JFrame {
 
     }
 
-    public void handleDataSubmission (String answer, int[] difficulties, String category) {
+    public void handleDataSubmission (String answer, int[] difficulties, String category, String subcategory) {
 
         AccessQuestions db = new AccessQuestions();
 
-        String[] questions = db.select(answer, difficulties, category);
+        String[] questions = db.select(answer, difficulties, category, subcategory);
 
         this.outputPanel.updateQuestions(questions);
 
