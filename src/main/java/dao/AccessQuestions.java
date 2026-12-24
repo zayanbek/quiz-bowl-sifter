@@ -44,7 +44,8 @@ public class AccessQuestions {
         ArrayList<String> questions = new ArrayList<>();
 
         try (Connection conn = DBConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(query)) {
+             PreparedStatement ps = conn.prepareStatement(query)
+        ) {
 
             ResultSet rs = ps.executeQuery();
 
