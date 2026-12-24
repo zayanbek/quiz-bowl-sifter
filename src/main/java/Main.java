@@ -1,6 +1,5 @@
 import java.io.IOException;
 import java.sql.SQLException;
-import java.util.HashMap;
 
 import dao.AccessQuestions;
 import model.WordFrequencyCounter;
@@ -23,7 +22,7 @@ public class Main {
 
             long startTime = System.nanoTime();
 
-            HashMap<String, Integer> uniqueWords = wfc.count();
+            wfc.count();
 
             long endTime = System.nanoTime();
 
@@ -47,13 +46,4 @@ public class Main {
                 + (averageMilliseconds / totalWords) + " ms/word");
     }
 
-    public static void printHashMap(HashMap<String, Integer> uniqueWords) {
-        uniqueWords
-                .entrySet()
-                .stream()
-                .sorted((e1, e2) -> e2.getValue().compareTo(e1.getValue()))
-                .forEach(entry -> System.out.println(entry.getKey() + " : " + entry.getValue()));
-
-        return;
-    }
 }
